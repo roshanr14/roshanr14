@@ -23,6 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCopyReadme();
   initCurrentYear();
   initCyberDuelEngine();
+  initGitHub3DCitySync();
 });
 
 /* ==========================================================================
@@ -1137,5 +1138,26 @@ function initCyberDuelEngine() {
 
   requestAnimationFrame(animate);
   startSequence();
+}
+
+/* ==========================================================================
+   13. AUTO-SYNC 3D ISOMETRIC CONTRIBUTION CITY FROM GITHUB MAIN
+   ========================================================================== */
+function initGitHub3DCitySync() {
+  const img = document.getElementById('contrib-3d-img');
+  if (!img) return;
+
+  const localFallback = 'profile-3d-contrib/profile-night-rainbow.svg';
+  const cacheBucket = Math.floor(Date.now() / (30 * 60 * 1000));
+  const liveUrl = `https://raw.githubusercontent.com/roshanr14/roshanr14/main/${localFallback}?v=${cacheBucket}`;
+
+  let fellBack = false;
+  img.addEventListener('error', () => {
+    if (fellBack) return;
+    fellBack = true;
+    img.src = localFallback;
+  });
+
+  img.src = liveUrl;
 }
 
